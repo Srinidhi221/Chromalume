@@ -3,6 +3,8 @@ import { useState } from "react";
 import { AlertCircle, Dna, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import PunnettSquare3D from "@/components/PunnettSquare3D";
+import InteractiveChromosome from "@/components/InteractiveChromosome";
 
 const geneticDiseases = [
   {
@@ -60,12 +62,21 @@ const geneticDiseases = [
     gene: "OPN1LW/OPN1MW",
     chromosome: "X",
     type: "X-linked Recessive",
-    color: "secondary",
+    color: "warning",
     summary: "Inability to distinguish certain colors, usually red and green",
     symptoms: ["Difficulty distinguishing colors", "Usually affects males", "Present from birth"],
     mutation: "Mutations in red or green photopigment genes"
   }
 ];
+
+const diseaseEmbeds: Record<string, string> = {
+  "Cystic Fibrosis": "/cftr-comparison.html",
+  "Huntington's Disease": "/htt-comparison.html",
+  "Sickle Cell Anemia": "/hbs-comparison.html",
+  "Down Syndrome": "/dyrk1a-comparison.html",
+  Hemophilia: "/hemophilia-comparison.html",
+  "Color Blindness": "/colorblindness-comparison.html"
+};
 
 const inheritancePatterns = [
   {
@@ -119,14 +130,14 @@ const Diseases = () => {
         {/* Disease Cards Grid */}
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-6">Common Genetic Disorders</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {geneticDiseases.map((disease, index) => (
               <button
                 key={disease.name}
                 onClick={() => setSelectedDisease(disease)}
-                className={`text-left p-6 bg-card rounded-2xl border-2 border-border hover:border-${disease.color} transition-all duration-300 hover:shadow-lg hover:shadow-${disease.color}/20 group`}
+                className={`text-left p-5 bg-card rounded-2xl border-2 border-border hover:border-${disease.color} transition-all duration-300 hover:shadow-lg hover:shadow-${disease.color}/20 group flex flex-col gap-3`}
               >
-                <div className={`w-12 h-12 bg-${disease.color}/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                <div className={`w-12 h-12 bg-${disease.color}/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
                   <AlertCircle className={`w-6 h-6 text-${disease.color}`} />
                 </div>
                 
@@ -134,7 +145,7 @@ const Diseases = () => {
                   {disease.name}
                 </h3>
                 
-                <div className="space-y-2 mb-3">
+                <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <Dna className="w-4 h-4 text-muted-foreground" />
                     <span className="text-muted-foreground">Chromosome {disease.chromosome}</span>
@@ -144,11 +155,11 @@ const Diseases = () => {
                   </div>
                 </div>
                 
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground line-clamp-2 flex-1">
                   {disease.summary}
                 </p>
                 
-                <div className={`mt-4 text-${disease.color} text-sm font-medium`}>
+                <div className={`text-${disease.color} text-sm font-medium`}>
                   Learn More →
                 </div>
               </button>
@@ -184,26 +195,30 @@ const Diseases = () => {
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Punnett Square Visualization */}
             <div className="p-6 bg-card rounded-2xl border border-border">
-              <h3 className="text-xl font-bold mb-4">Punnett Square</h3>
-              <div className="relative h-[300px]">
-                {/* === EMBED INTERACTIVE PUNNETT SQUARE HERE === */}
-                {/* This is where an animated Punnett square should be embedded */}
-                {/* Features needed:
-                    - Interactive 2x2 or 2x4 grid based on inheritance pattern
-                    - Show parent genotypes
-                    - Animate offspring genotype calculations
-                    - Display probability percentages
-                    - Color-code affected vs unaffected
-                    - Show phenotype ratios
-                */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl flex items-center justify-center backdrop-blur-sm border border-border">
-                  <div className="text-center">
-                    <User className="w-16 h-16 mx-auto mb-4 text-primary" />
-                    <p className="text-muted-foreground">Interactive Punnett Square</p>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      {inheritancePatterns[selectedPattern].name}
-                    </p>
-                  </div>
+              <h3 className="text-xl font-bold mb-4">3D Punnett Square</h3>
+              <div className="relative h-[400px] rounded-xl overflow-hidden bg-background">
+                {selectedPattern === 1 ? (
+                  <PunnettSquare3D pattern="recessive" />
+                ) : selectedPattern === 0 ? (
+                  <PunnettSquare3D pattern="dominant" />
+                ) : selectedPattern === 2 ? (
+                  <PunnettSquare3D pattern="xDominant" />
+                ) : (
+                  <PunnettSquare3D pattern="xRecessive" />
+                )}
+              </div>
+              <div className="mt-4 flex items-center justify-center gap-4 text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-[#55ff7e]" />
+                  <span className="text-muted-foreground">Healthy</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-[#ffd93b]" />
+                  <span className="text-muted-foreground">Carrier</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-[#ff3b3b]" />
+                  <span className="text-muted-foreground">Affected</span>
                 </div>
               </div>
             </div>
@@ -239,33 +254,19 @@ const Diseases = () => {
         {/* Chromosome Explorer */}
         <div>
           <h2 className="text-3xl font-bold mb-6">Chromosome Explorer</h2>
-          <div className="p-8 bg-card rounded-2xl border border-border">
-            <div className="relative h-[400px]">
-              {/* === EMBED 3D KARYOTYPE VISUALIZATION HERE === */}
-              {/* This is where a 3D interactive human karyotype should be embedded */}
-              {/* Features needed:
-                  - Display all 23 chromosome pairs
-                  - Click on chromosome to see associated diseases
-                  - Highlight mutation locations with glowing markers
-                  - Zoom in to see chromosome structure
-                  - Show chromosome number labels
-                  - Interactive tooltips with disease info
-              */}
-              <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-primary/10 to-secondary/10 rounded-xl flex items-center justify-center backdrop-blur-sm border border-border">
-                <div className="text-center space-y-4">
-                  <Dna className="w-24 h-24 mx-auto text-accent animate-pulse" />
-                  <p className="text-xl font-bold text-accent">3D Human Karyotype</p>
-                  <p className="text-muted-foreground">Click chromosomes to explore associated diseases</p>
-                  <p className="text-sm text-muted-foreground">23 pairs of chromosomes</p>
-                </div>
-              </div>
-            </div>
+          <p className="text-muted-foreground mb-4">
+            This is a metaphase chromosome in condensed form—the stage during cell division when chromosomes are
+            maximally compacted and visible under a microscope. This ideogram is based on the G-banding pattern observed
+            during metaphase.
+          </p>
+          <div className="p-4 bg-card rounded-2xl border border-border max-h-[900px] overflow-auto">
+            <InteractiveChromosome />
           </div>
         </div>
 
         {/* Disease Detail Modal */}
         <Dialog open={selectedDisease !== null} onOpenChange={() => setSelectedDisease(null)}>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             {selectedDisease && (
               <>
                 <DialogHeader>
@@ -311,12 +312,19 @@ const Diseases = () => {
                     </div>
                   </div>
 
-                  <div className="relative h-[200px]">
-                    {/* === EMBED PROTEIN MALFUNCTION ANIMATION HERE === */}
-                    {/* Show normal protein function vs mutated protein */}
-                    <div className={`absolute inset-0 bg-${selectedDisease.color}/10 rounded-xl flex items-center justify-center border border-${selectedDisease.color}/30`}>
-                      <p className="text-muted-foreground">Protein Function Comparison Animation</p>
-                    </div>
+                  <div className="relative h-[320px]">
+                    {diseaseEmbeds[selectedDisease.name] ? (
+                      <iframe
+                        title={`${selectedDisease.name} Protein Comparison`}
+                        src={diseaseEmbeds[selectedDisease.name]}
+                        className="absolute inset-0 w-full h-full rounded-xl border border-border"
+                        allow="autoplay; fullscreen"
+                      />
+                    ) : (
+                      <div className={`absolute inset-0 bg-${selectedDisease.color}/10 rounded-xl flex items-center justify-center border border-${selectedDisease.color}/30`}>
+                        <p className="text-muted-foreground">Protein Function Comparison Animation</p>
+                      </div>
+                    )}
                   </div>
                 </div>
               </>

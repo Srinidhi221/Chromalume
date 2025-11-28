@@ -14,25 +14,29 @@ const processesData = {
         name: "Initiation",
         description: "DNA helicase unwinds the double helix, creating a replication fork. Origin of replication is recognized.",
         keyMolecules: ["DNA Helicase", "Single-strand binding proteins", "Primase"],
-        visualization: "Show helicase unwinding DNA double helix, with replication fork forming"
+        visualization: "Show helicase unwinding DNA double helix, with replication fork forming",
+        modelId: "83a9166e5da346ac879732a405d728ab"
       },
       {
         name: "Elongation - Leading Strand",
         description: "DNA polymerase III continuously synthesizes the leading strand in the 5' to 3' direction.",
         keyMolecules: ["DNA Polymerase III", "DNA Clamp", "Nucleotides"],
-        visualization: "Show continuous synthesis of leading strand with DNA polymerase moving"
+        visualization: "Show continuous synthesis of leading strand with DNA polymerase moving",
+        modelId: "170bc622c4024681b7b0a4360d3aea6f"
       },
       {
         name: "Elongation - Lagging Strand",
         description: "The lagging strand is synthesized discontinuously as Okazaki fragments in the opposite direction.",
         keyMolecules: ["DNA Polymerase III", "Primase", "DNA Ligase"],
-        visualization: "Show Okazaki fragments being synthesized and joined together"
+        visualization: "Show Okazaki fragments being synthesized and joined together",
+        modelId: "d64c2b4db3714f8395d8e4c3c4f19142"
       },
       {
         name: "Termination",
         description: "DNA polymerase I removes RNA primers and fills gaps. DNA ligase seals the nicks.",
         keyMolecules: ["DNA Polymerase I", "DNA Ligase"],
-        visualization: "Show final sealing of DNA strands and formation of two complete DNA molecules"
+        visualization: "Show final sealing of DNA strands and formation of two complete DNA molecules",
+        modelId: "32a4127507cf4d319e47d1dac9b2bfa3"
       }
     ]
   },
@@ -45,25 +49,43 @@ const processesData = {
         name: "Initiation",
         description: "RNA polymerase binds to the promoter region on DNA. Transcription factors help position RNA polymerase.",
         keyMolecules: ["RNA Polymerase", "Transcription Factors", "Promoter DNA"],
-        visualization: "Show RNA polymerase binding to DNA promoter region"
+        visualization: "Show RNA polymerase binding to DNA promoter region",
+        modelId: "f7033de41bb54cf79b26dc122ebaaa10",
+        modelAttribution: {
+          title: "RNA polimerasa",
+          modelUrl: "https://sketchfab.com/3d-models/rna-polimerasa-f7033de41bb54cf79b26dc122ebaaa10?utm_medium=embed&utm_campaign=share-popup&utm_content=f7033de41bb54cf79b26dc122ebaaa10",
+          author: "Arena Digital, Laboratorio Tecnológico Escolar",
+          authorUrl: "https://sketchfab.com/aprendeciencia3d?utm_medium=embed&utm_campaign=share-popup&utm_content=f7033de41bb54cf79b26dc122ebaaa10",
+          platformUrl: "https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=f7033de41bb54cf79b26dc122ebaaa10"
+        }
       },
       {
         name: "Elongation",
         description: "RNA polymerase moves along DNA template strand, synthesizing mRNA in the 5' to 3' direction.",
         keyMolecules: ["RNA Polymerase", "RNA Nucleotides", "DNA Template"],
-        visualization: "Show RNA polymerase moving and adding nucleotides to growing mRNA strand"
+        visualization: "Show RNA polymerase moving and adding nucleotides to growing mRNA strand",
+        modelId: "3b49e37fe844424f96cffae07ebf4db8",
+        modelAttribution: {
+          title: "Rna",
+          modelUrl: "https://sketchfab.com/3d-models/rna-3b49e37fe844424f96cffae07ebf4db8?utm_medium=embed&utm_campaign=share-popup&utm_content=3b49e37fe844424f96cffae07ebf4db8",
+          author: "askardes",
+          authorUrl: "https://sketchfab.com/askardes?utm_medium=embed&utm_campaign=share-popup&utm_content=3b49e37fe844424f96cffae07ebf4db8",
+          platformUrl: "https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=3b49e37fe844424f96cffae07ebf4db8"
+        }
       },
       {
         name: "Termination",
         description: "RNA polymerase reaches a termination signal, releases the mRNA transcript, and detaches from DNA.",
         keyMolecules: ["RNA Polymerase", "Terminator Sequence", "Complete mRNA"],
-        visualization: "Show mRNA being released from RNA polymerase and DNA rewinding"
-      },
-      {
-        name: "RNA Processing",
-        description: "In eukaryotes, the pre-mRNA is modified: 5' cap added, 3' poly-A tail added, and introns spliced out.",
-        keyMolecules: ["Spliceosome", "5' Cap", "Poly-A Tail"],
-        visualization: "Show introns being removed and exons joined, caps being added"
+        visualization: "Show mRNA being released from RNA polymerase and DNA rewinding",
+        modelId: "1621997f38ce40b88d7c4cfff27b0a76",
+        modelAttribution: {
+          title: "RNA",
+          modelUrl: "https://sketchfab.com/3d-models/rna-1621997f38ce40b88d7c4cfff27b0a76?utm_medium=embed&utm_campaign=share-popup&utm_content=1621997f38ce40b88d7c4cfff27b0a76",
+          author: "PARSONSARTS",
+          authorUrl: "https://sketchfab.com/tomparsons?utm_medium=embed&utm_campaign=share-popup&utm_content=1621997f38ce40b88d7c4cfff27b0a76",
+          platformUrl: "https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=1621997f38ce40b88d7c4cfff27b0a76"
+        }
       }
     ]
   },
@@ -76,25 +98,44 @@ const processesData = {
         name: "Initiation",
         description: "Small ribosomal subunit binds to mRNA. Start codon (AUG) is recognized, and initiator tRNA binds.",
         keyMolecules: ["Ribosome", "mRNA", "Initiator tRNA", "Start Codon"],
-        visualization: "Show ribosome assembling on mRNA at start codon with first tRNA"
+        visualization: "Show ribosome assembling on mRNA at start codon with first tRNA",
+        modelId: "2df1aeea00a64530af37f10daf0210fe",
+        modelAttribution: {
+          title: "Ribosome",
+          modelUrl: "https://sketchfab.com/3d-models/ribosome-2df1aeea00a64530af37f10daf0210fe?utm_medium=embed&utm_campaign=share-popup&utm_content=2df1aeea00a64530af37f10daf0210fe",
+          author: "Madmicrobe",
+          authorUrl: "https://sketchfab.com/madmicrobe?utm_medium=embed&utm_campaign=share-popup&utm_content=2df1aeea00a64530af37f10daf0210fe",
+          platformUrl: "https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=2df1aeea00a64530af37f10daf0210fe"
+        }
       },
       {
         name: "Elongation",
         description: "tRNA molecules bring amino acids to ribosome. Peptide bonds form between amino acids as ribosome moves along mRNA.",
         keyMolecules: ["Ribosome", "tRNA", "Amino Acids", "Growing Polypeptide"],
-        visualization: "Show tRNAs entering ribosome, amino acids being joined, chain growing"
-      },
-      {
-        name: "Translocation",
-        description: "Ribosome shifts three nucleotides down mRNA. Empty tRNA exits, and new tRNA enters.",
-        keyMolecules: ["Ribosome", "mRNA", "tRNA", "Elongation Factors"],
-        visualization: "Show ribosome moving along mRNA, tRNAs cycling through"
+        visualization: "Show tRNAs entering ribosome, amino acids being joined, chain growing",
+        modelId: "b2052daba15f49edab6aa3242efbb1cc",
+        modelAttribution: {
+          title: "Molecular structure of the transfer RNA (tRNA)",
+          modelUrl: "https://sketchfab.com/3d-models/molecular-structure-of-the-transfer-rna-trna-b2052daba15f49edab6aa3242efbb1cc?utm_medium=embed&utm_campaign=share-popup&utm_content=b2052daba15f49edab6aa3242efbb1cc",
+          author: "S.Duce",
+          authorUrl: "https://sketchfab.com/sduce?utm_medium=embed&utm_campaign=share-popup&utm_content=b2052daba15f49edab6aa3242efbb1cc",
+          platformUrl: "https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=b2052daba15f49edab6aa3242efbb1cc"
+        }
       },
       {
         name: "Termination",
         description: "Stop codon is reached. Release factors bind, polypeptide chain is released, and ribosome dissociates.",
         keyMolecules: ["Release Factors", "Stop Codon", "Complete Protein"],
-        visualization: "Show protein being released from ribosome when stop codon is reached"
+        visualization: "Show protein being released from ribosome when stop codon is reached",
+        modelId: "e87f02469768421cb7462d280f680464",
+        modelAttribution: {
+          title: "Albumin",
+          modelUrl: "https://sketchfab.com/3d-models/albumin-e87f02469768421cb7462d280f680464?utm_medium=embed&utm_campaign=share-popup&utm_content=e87f02469768421cb7462d280f680464",
+          author: "axonology",
+          authorUrl: "https://sketchfab.com/axonology?utm_medium=embed&utm_campaign=share-popup&utm_content=e87f02469768421cb7462d280f680464",
+          platformUrl: "https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=e87f02469768421cb7462d280f680464"
+        },
+        embedCode: "<div class=\"sketchfab-embed-wrapper\"> <iframe title=\"Albumin\" frameborder=\"0\" allowfullscreen mozallowfullscreen=\"true\" webkitallowfullscreen=\"true\" allow=\"autoplay; fullscreen; xr-spatial-tracking\" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src=\"https://sketchfab.com/models/e87f02469768421cb7462d280f680464/embed\"> </iframe> <p style=\"font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;\"> <a href=\"https://sketchfab.com/3d-models/albumin-e87f02469768421cb7462d280f680464?utm_medium=embed&amp;utm_campaign=share-popup&amp;utm_content=e87f02469768421cb7462d280f680464\" target=\"_blank\" rel=\"nofollow\" style=\"font-weight: bold; color: #1CAAD9;\"> Albumin </a> by <a href=\"https://sketchfab.com/axonology?utm_medium=embed&amp;utm_campaign=share-popup&amp;utm_content=e87f02469768421cb7462d280f680464\" target=\"_blank\" rel=\"nofollow\" style=\"font-weight: bold; color: #1CAAD9;\"> axonology </a> on <a href=\"https://sketchfab.com?utm_medium=embed&amp;utm_campaign=share-popup&amp;utm_content=e87f02469768421cb7462d280f680464\" target=\"_blank\" rel=\"nofollow\" style=\"font-weight: bold; color: #1CAAD9;\">Sketchfab</a></p></div>"
       }
     ]
   }
@@ -167,32 +208,64 @@ const ProcessDetail = () => {
           {/* 3D Visualization Section */}
           <div className="space-y-6">
             <div className="relative h-[500px]">
-              {/* === EMBED 3D PROCESS VISUALIZATION HERE === */}
-              {/* This is where your 3D visualization for the current subprocess should be embedded */}
-              {/* Features needed:
-                  - Animated 3D visualization of the current step
-                  - Show molecules involved in the process
-                  - Animate the molecular interactions
-                  - Color-code different molecules
-                  - Play/pause controls
-                  - Ability to rotate and zoom
-                  - Highlight key events in the process
-              */}
-              <div className={`absolute inset-0 bg-gradient-to-br from-${processData.color}/20 via-${processData.color}/10 to-transparent rounded-3xl flex items-center justify-center backdrop-blur-sm border-2 border-${processData.color}/30`}>
-                <div className="text-center space-y-4">
-                  <div className="text-6xl mb-4">
-                    {processId === 'replication' && '🧬'}
-                    {processId === 'transcription' && '📜'}
-                    {processId === 'translation' && '⚡'}
-                  </div>
-                  <p className={`text-${processData.color} font-bold text-2xl`}>
-                    {currentSubProcess.name}
-                  </p>
-                  <p className="text-muted-foreground text-sm max-w-md">
-                    {currentSubProcess.visualization}
-                  </p>
+              {'modelId' in currentSubProcess && currentSubProcess.modelId ? (
+                <div className="w-full h-full rounded-3xl overflow-hidden border-2 border-border flex flex-col bg-card">
+                  <iframe
+                    title={currentSubProcess.name}
+                    frameBorder="0"
+                    allowFullScreen
+                    allow="autoplay; fullscreen; xr-spatial-tracking"
+                    src={`https://sketchfab.com/models/${currentSubProcess.modelId}/embed`}
+                    className="w-full flex-1"
+                  />
+                  {'modelAttribution' in currentSubProcess && currentSubProcess.modelAttribution && (
+                    <p className="text-xs text-muted-foreground px-4 py-3 border-t border-border">
+                      <a
+                        href={currentSubProcess.modelAttribution.modelUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-secondary hover:underline"
+                      >
+                        {currentSubProcess.modelAttribution.title}
+                      </a>{" "}
+                      by{" "}
+                      <a
+                        href={currentSubProcess.modelAttribution.authorUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-secondary hover:underline"
+                      >
+                        {currentSubProcess.modelAttribution.author}
+                      </a>{" "}
+                      on{" "}
+                      <a
+                        href={currentSubProcess.modelAttribution.platformUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-secondary hover:underline"
+                      >
+                        Sketchfab
+                      </a>
+                    </p>
+                  )}
                 </div>
-              </div>
+              ) : (
+                <div className={`absolute inset-0 bg-gradient-to-br from-${processData.color}/20 via-${processData.color}/10 to-transparent rounded-3xl flex items-center justify-center backdrop-blur-sm border-2 border-${processData.color}/30`}>
+                  <div className="text-center space-y-4">
+                    <div className="text-6xl mb-4">
+                      {processId === 'replication' && '🧬'}
+                      {processId === 'transcription' && '📜'}
+                      {processId === 'translation' && '⚡'}
+                    </div>
+                    <p className={`text-${processData.color} font-bold text-2xl`}>
+                      {currentSubProcess.name}
+                    </p>
+                    <p className="text-muted-foreground text-sm max-w-md">
+                      {currentSubProcess.visualization}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Navigation Controls */}

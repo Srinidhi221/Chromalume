@@ -26,6 +26,9 @@ All colors MUST be HSL.
     --accent: 150 80% 50%;
     --accent-foreground: 220 40% 5%;
 
+    --warning: 45 95% 55%;
+    --warning-foreground: 220 40% 5%;
+
     --muted: 220 30% 15%;
     --muted-foreground: 215 20% 65%;
 
@@ -80,6 +83,9 @@ All colors MUST be HSL.
     --accent: 150 80% 50%;
     --accent-foreground: 220 40% 5%;
 
+    --warning: 45 95% 55%;
+    --warning-foreground: 220 40% 5%;
+
     --muted: 220 30% 15%;
     --muted-foreground: 215 20% 65%;
 
@@ -107,5 +113,14 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }

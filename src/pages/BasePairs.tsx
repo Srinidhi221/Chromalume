@@ -10,6 +10,7 @@ const basePairsData = [
     color: "primary",
     pairs: "Thymine (T)",
     description: "A purine base with a double-ring structure. Forms two hydrogen bonds with thymine.",
+    modelId: "471bb39cc41b491ea85682e9d024abb1",
     structure: [
       "Molecular Formula: C₅H₅N₅",
       "Contains: 5 Carbon atoms, 5 Nitrogen atoms, 5 Hydrogen atoms",
@@ -24,6 +25,7 @@ const basePairsData = [
     color: "secondary",
     pairs: "Adenine (A)",
     description: "A pyrimidine base with a single-ring structure. Forms two hydrogen bonds with adenine.",
+    modelId: "adbe281ce12a4d62a465059eacf3dea0",
     structure: [
       "Molecular Formula: C₅H₆N₂O₂",
       "Contains: 5 Carbon atoms, 6 Hydrogen atoms, 2 Nitrogen atoms, 2 Oxygen atoms",
@@ -38,6 +40,7 @@ const basePairsData = [
     color: "accent",
     pairs: "Guanine (G)",
     description: "A pyrimidine base with a single-ring structure. Forms three hydrogen bonds with guanine.",
+    modelId: "796821e7405c4aa287c4a76b44f1febe",
     structure: [
       "Molecular Formula: C₄H₅N₃O",
       "Contains: 4 Carbon atoms, 5 Hydrogen atoms, 3 Nitrogen atoms, 1 Oxygen atom",
@@ -52,6 +55,7 @@ const basePairsData = [
     color: "primary",
     pairs: "Cytosine (C)",
     description: "A purine base with a double-ring structure. Forms three hydrogen bonds with cytosine.",
+    modelId: "eec3eacdf5a5450b9f79a460fbb97f4a",
     structure: [
       "Molecular Formula: C₅H₅N₅O",
       "Contains: 5 Carbon atoms, 5 Hydrogen atoms, 5 Nitrogen atoms, 1 Oxygen atom",
@@ -115,35 +119,15 @@ const BasePairs = () => {
           {/* 3D Model Section */}
           <div className="space-y-6">
             <div className="relative h-[500px]">
-              {/* === EMBED 3D CHEMICAL STRUCTURE MODEL HERE === */}
-              {/* This is where your 3D molecular structure for the selected base should be embedded */}
-              {/* Features needed:
-                  - Display 3D molecular structure of selected base (Adenine/Thymine/Cytosine/Guanine)
-                  - Color-coded atoms (C, H, N, O)
-                  - Interactive rotation and zoom
-                  - Hover over atoms to highlight and show element info
-                  - Show bonds between atoms
-                  - Animate rotation on load
-              */}
-              <div className={cn(
-                "absolute inset-0 rounded-3xl flex items-center justify-center backdrop-blur-sm border-2",
-                `bg-gradient-to-br from-${basePairsData[selectedBase].color}/20 via-${basePairsData[selectedBase].color}/10 to-transparent`,
-                `border-${basePairsData[selectedBase].color}/30`
-              )}>
-                <div className="text-center space-y-4">
-                  <div className={cn(
-                    "text-8xl font-bold mx-auto animate-pulse",
-                    `text-${basePairsData[selectedBase].color}`
-                  )}>
-                    {basePairsData[selectedBase].symbol}
-                  </div>
-                  <p className="text-muted-foreground font-medium">
-                    3D {basePairsData[selectedBase].name} Molecule
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    Hover over atoms to see details
-                  </p>
-                </div>
+              <div className="w-full h-full rounded-3xl overflow-hidden border-2 border-border">
+                <iframe
+                  title={`${basePairsData[selectedBase].name} Molecule – 3D Structural Model`}
+                  frameBorder="0"
+                  allowFullScreen
+                  allow="autoplay; fullscreen; xr-spatial-tracking"
+                  src={`https://sketchfab.com/models/${basePairsData[selectedBase].modelId}/embed`}
+                  className="w-full h-full"
+                />
               </div>
             </div>
 

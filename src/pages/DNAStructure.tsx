@@ -26,21 +26,15 @@ const DNAStructure = () => {
         <div className="grid lg:grid-cols-2 gap-12 mb-12">
           {/* 3D Model Section */}
           <div className="relative h-[600px]">
-            {/* === EMBED 3D DNA DOUBLE HELIX MODEL HERE === */}
-            {/* This is where your interactive 3D DNA double helix model should be embedded */}
-            {/* Features needed:
-                - Interactive rotation (click and drag)
-                - Zoom controls (scroll)
-                - Color-coded base pairs (cyan, purple, green)
-                - Labeled sugar-phosphate backbone
-                - Click on components to highlight and show details
-            */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-secondary/20 to-accent/20 rounded-3xl flex items-center justify-center backdrop-blur-sm border border-border">
-              <div className="text-center space-y-4">
-                <Dna className="w-32 h-32 mx-auto text-primary animate-pulse" />
-                <p className="text-muted-foreground font-medium">3D DNA Double Helix Model</p>
-                <p className="text-sm text-muted-foreground">Click and drag to rotate</p>
-              </div>
+            <div className="w-full h-full rounded-3xl overflow-hidden border border-border">
+              <iframe
+                title="B-DNA"
+                frameBorder="0"
+                allowFullScreen
+                allow="autoplay; fullscreen; xr-spatial-tracking"
+                src="https://sketchfab.com/models/33102e55076c42e5a81c6b77cb9a2777/embed"
+                className="w-full h-full"
+              />
             </div>
           </div>
 

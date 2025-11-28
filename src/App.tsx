@@ -10,6 +10,8 @@ import Chromosomes from "./pages/Chromosomes";
 import Processes from "./pages/Processes";
 import ProcessDetail from "./pages/ProcessDetail";
 import Diseases from "./pages/Diseases";
+import ChromosomeExplorer from "./pages/ChromosomeExplorer";
+import GamePage from "./pages/GamePage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -25,9 +27,11 @@ const App = () => (
           <Route path="/dna-structure" element={<DNAStructure />} />
           <Route path="/dna-structure/base-pairs" element={<BasePairs />} />
           <Route path="/chromosomes" element={<Chromosomes />} />
+          <Route path="/chromosomes/explorer" element={<ChromosomeExplorer />} />
           <Route path="/processes" element={<Processes />} />
           <Route path="/processes/:processId" element={<ProcessDetail />} />
           <Route path="/diseases" element={<Diseases />} />
+          <Route path="/game" element={<GamePage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

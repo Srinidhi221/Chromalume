@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Down Syndrome Protein Viewer</title>
+    <script src="https://unpkg.com/ngl@latest/dist/ngl.js"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: #020b14;
+        color: #ffffff;
+        font-family: Inter, system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+        gap: 12px;
+        box-sizing: border-box;
+      }
+      .title {
+        font-size: 28px;
+        font-weight: 600;
+        color: #5bffa1;
+        text-align: center;
+      }
+      .scroll-area {
+        width: 100%;
+        max-height: calc(100% - 48px);
+        overflow-y: auto;
+      }
+      .container {
+        display: flex;
+        gap: 25px;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .viewer-box {
+        width: clamp(240px, 42vw, 420px);
+        height: 320px;
+        border: 2px solid rgba(91, 255, 161, 0.6);
+        background: #01261c;
+        border-radius: 14px;
+        position: relative;
+        overflow: hidden;
+      }
+      h3 {
+        margin: 10px;
+        text-align: center;
+        color: #c9ffe5;
+        font-size: 20px;
+      }
+      .btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #5bffa1;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #002112;
+      }
+      .btn:hover {
+        background: #7cffb8;
+        transform: scale(1.05);
+      }
+      @media (max-width: 900px) {
+        .viewer-box {
+          width: 100%;
+          height: 280px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title">Down Syndrome — Normal vs Overexpressed DYRK1A Protein</div>
+    <div class="scroll-area">
+      <div class="container">
+        <div class="viewer-box">
+          <h3>DYRK1A — Normal Expression (PDB: 4YU2)</h3>
+          <div id="d1" style="width: 100%; height: 100%"></div>
+          <button class="btn" id="t1">Pause</button>
+        </div>
+        <div class="viewer-box">
+          <h3>DYRK1A — Overexpressed (PDB: 4YU2 Styled)</h3>
+          <div id="d2" style="width: 100%; height: 100%"></div>
+          <button class="btn" id="t2">Pause</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const d1 = new NGL.Stage("d1");
+      const d2 = new NGL.Stage("d2");
+      let r1 = true;
+      let r2 = true;
+
+      d1.loadFile("rcsb://4YU2").then(o => {
+        o.addRepresentation("cartoon", { color: "spectrum" });
+        d1.autoView();
+        animate(d1, () => r1);
+      });
+
+      d2.loadFile("rcsb://4YU2").then(o => {
+        o.addRepresentation("cartoon", { color: "red" });
+        o.addRepresentation("ball+stick", { color: "yellow" });
+        d2.autoView();
+        animate(d2, () => r2);
+      });
+
+      function animate(stage, flag) {
+        stage.animate({ spin: true, speed: 0.5 });
+        setInterval(() => stage.setSpin(flag()), 200);
+      }
+
+      t1.onclick = () => {
+        r1 = !r1;
+        t1.innerText = r1 ? "Pause" : "Play";
+      };
+
+      t2.onclick = () => {
+        r2 = !r2;
+        t2.innerText = r2 ? "Pause" : "Play";
+      };
+
+      window.addEventListener("resize", () => {
+        d1.handleResize();
+        d2.handleResize();
+      });
+    </script>
+  </body>
+</html>
+

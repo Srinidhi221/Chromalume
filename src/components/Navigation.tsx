@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Dna, Home, Activity, Book, AlertCircle } from "lucide-react";
+import { Dna, Home, Activity, Book, AlertCircle, Gamepad2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Navigation = () => {
@@ -11,6 +11,7 @@ const Navigation = () => {
     { path: "/chromosomes", label: "Chromosomes", icon: Activity },
     { path: "/processes", label: "Processes", icon: Book },
     { path: "/diseases", label: "Diseases", icon: AlertCircle },
+    { path: "/game", label: "DNA Game", icon: Gamepad2 },
   ];
 
   return (
@@ -18,8 +19,8 @@ const Navigation = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="text-2xl font-bold">
-            <span className="text-primary">BioLab</span>
-            <span className="text-accent"> 3D</span>
+            <span className="text-primary">Chroma</span>
+            <span className="text-accent">lume</span>
           </Link>
           
           <div className="flex gap-2">

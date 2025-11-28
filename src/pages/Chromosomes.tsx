@@ -1,38 +1,45 @@
 import Navigation from "@/components/Navigation";
 import { useState } from "react";
-import { ZoomIn, ZoomOut, RotateCw } from "lucide-react";
+import { ZoomIn, ZoomOut, RotateCw, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const chromosomeStructure = [
   {
     level: "Chromosome",
     description: "X-shaped structure visible during cell division",
-    details: "Condensed form of chromatin, consisting of two sister chromatids joined at the centromere"
+    details: "Condensed form of chromatin, consisting of two sister chromatids joined at the centromere",
+    modelId: "6d911625d6a445329e9a3d37b3ec9bec"
   },
   {
     level: "Chromatid",
     description: "One half of a replicated chromosome",
-    details: "Each chromatid contains identical genetic information"
+    details: "Each chromatid contains identical genetic information",
+    modelId: "4af76e071a564d7b9e49b0e475bad5ae"
   },
   {
     level: "Chromatin",
     description: "DNA wrapped around histone proteins",
-    details: "Complex of DNA and proteins that forms chromosomes"
+    details: "Complex of DNA and proteins that forms chromosomes",
+    modelId: "73d81034b96e4c7e9a5acea0161f4dce"
   },
   {
     level: "Nucleosome",
     description: "DNA wrapped around histone octamer",
-    details: "Basic unit of DNA packaging, with ~147 base pairs wrapped around 8 histone proteins"
+    details: "Basic unit of DNA packaging, with ~147 base pairs wrapped around 8 histone proteins",
+    modelId: "227caef48d274fbaa2d27db44dc7ee63"
   },
   {
     level: "DNA Double Helix",
     description: "Two antiparallel strands",
-    details: "Sugar-phosphate backbone with nitrogenous bases"
+    details: "Sugar-phosphate backbone with nitrogenous bases",
+    modelId: "33102e55076c42e5a81c6b77cb9a2777"
   },
   {
     level: "Base Pairs",
     description: "A-T and C-G pairs",
-    details: "The fundamental units storing genetic information"
+    details: "The fundamental units storing genetic information",
+    modelId: "360f24c050454356a23cc279fe2fbec0"
   }
 ];
 
@@ -72,11 +79,11 @@ const Chromosomes = () => {
       <Navigation />
       
       <main className="container mx-auto px-6 pt-24 pb-12">
-        <div className="mb-8">
-          <div className="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium border border-accent/30 mb-4">
+        <div className="mb-8 space-y-4">
+          <div className="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium border border-accent/30">
             Chromosome Structure
           </div>
-          <h1 className="text-5xl font-bold mb-4">
+          <h1 className="text-5xl font-bold">
             <span className="text-primary">Packaged</span>
             <br />
             <span className="text-accent">Genetic</span>
@@ -87,59 +94,55 @@ const Chromosomes = () => {
             Chromosomes are highly organized structures of DNA and proteins. During cell division, DNA condenses into 
             X-shaped chromosomes visible under a microscope.
           </p>
+          <Link to="/chromosomes/explorer" className="inline-flex w-fit">
+            <Button variant="outline" className="gap-2">
+              Launch 3D Explorer
+              <ExternalLink className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 mb-12">
           {/* 3D Model Section */}
           <div className="space-y-6">
             <div className="relative h-[600px]">
-              {/* === EMBED 3D CHROMOSOME MODEL HERE === */}
-              {/* This is where your interactive 3D chromosome model should be embedded */}
-              {/* Features needed:
-                  - Multi-level zoom: Chromosome → Chromatid → Chromatin → Nucleosome → DNA → Base pairs
-                  - Click/scroll to zoom in and out between levels
-                  - Hover over components to highlight and show tooltips
-                  - Smooth transitions between zoom levels
-                  - Auto-rotate when not interacting
-                  - Color-coded components (centromere, telomeres, chromatids)
-                  - Labels appear based on zoom level
-              */}
-              <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-primary/20 to-secondary/20 rounded-3xl flex flex-col items-center justify-center backdrop-blur-sm border-2 border-accent/30">
-                <div className="text-center space-y-4 mb-8">
-                  <div className="text-6xl font-bold text-accent animate-pulse">🧬</div>
-                  <p className="text-muted-foreground font-medium">
-                    3D Chromosome Model
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    Zoom Level: {chromosomeStructure[zoomLevel].level}
-                  </p>
-                </div>
-                
-                {/* Zoom Controls */}
-                <div className="flex items-center gap-4">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setZoomLevel(Math.max(0, zoomLevel - 1))}
-                    disabled={zoomLevel === 0}
-                    className="border-accent text-accent hover:bg-accent/10"
-                  >
-                    <ZoomOut className="w-4 h-4" />
-                  </Button>
-                  <div className="px-4 py-2 bg-card rounded-lg border border-border">
-                    <span className="text-sm font-medium">{zoomLevel + 1} / {chromosomeStructure.length}</span>
-                  </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setZoomLevel(Math.min(chromosomeStructure.length - 1, zoomLevel + 1))}
-                    disabled={zoomLevel === chromosomeStructure.length - 1}
-                    className="border-accent text-accent hover:bg-accent/10"
-                  >
-                    <ZoomIn className="w-4 h-4" />
-                  </Button>
-                </div>
+              <div className="w-full h-full rounded-3xl overflow-hidden border-2 border-accent/30">
+                <iframe
+                  title={chromosomeStructure[zoomLevel].level}
+                  frameBorder="0"
+                  allowFullScreen
+                  allow="autoplay; fullscreen; xr-spatial-tracking"
+                  src={`https://sketchfab.com/models/${chromosomeStructure[zoomLevel].modelId}/embed`}
+                  className="w-full h-full"
+                />
               </div>
+            </div>
+
+            {/* Zoom Controls */}
+            <div className="flex items-center justify-center gap-4">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setZoomLevel(Math.max(0, zoomLevel - 1))}
+                disabled={zoomLevel === 0}
+                className="border-accent text-accent hover:bg-accent/10"
+              >
+                <ZoomOut className="w-4 h-4 mr-2" />
+                Zoom Out
+              </Button>
+              <div className="px-4 py-2 bg-card rounded-lg border border-border">
+                <span className="text-sm font-medium">{zoomLevel + 1} / {chromosomeStructure.length} - {chromosomeStructure[zoomLevel].level}</span>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setZoomLevel(Math.min(chromosomeStructure.length - 1, zoomLevel + 1))}
+                disabled={zoomLevel === chromosomeStructure.length - 1}
+                className="border-accent text-accent hover:bg-accent/10"
+              >
+                Zoom In
+                <ZoomIn className="w-4 h-4 ml-2" />
+              </Button>
             </div>
 
             {/* Current Zoom Level Info */}

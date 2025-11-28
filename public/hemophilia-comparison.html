@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haemophilia A — Factor VIII Mutation</title>
+    <script src="https://unpkg.com/ngl@latest/dist/ngl.js"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: #020b14;
+        font-family: Inter, system-ui, sans-serif;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+        gap: 12px;
+        box-sizing: border-box;
+      }
+      .title {
+        font-size: 28px;
+        color: #50eaff;
+        text-align: center;
+        font-weight: 600;
+      }
+      .scroll-area {
+        width: 100%;
+        max-height: calc(100% - 48px);
+        overflow-y: auto;
+      }
+      .container {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: center;
+      }
+      .viewer-box {
+        width: clamp(240px, 42vw, 420px);
+        height: 320px;
+        border: 2px solid rgba(80, 234, 255, 0.6);
+        background: #001b25;
+        border-radius: 14px;
+        position: relative;
+        overflow: hidden;
+      }
+      h3 {
+        text-align: center;
+        color: #9be8ff;
+        margin: 10px;
+        font-size: 20px;
+      }
+      .btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #0ef;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #001019;
+      }
+      .btn:hover {
+        background: #4fffff;
+        transform: scale(1.05);
+      }
+      @media (max-width: 900px) {
+        .viewer-box {
+          width: 100%;
+          height: 280px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title">Haemophilia A — Normal Factor VIII vs Mutated</div>
+    <div class="scroll-area">
+      <div class="container">
+        <div class="viewer-box">
+          <h3>Factor VIII — Normal (PDB: 6FV1)</h3>
+          <div id="h1" style="width: 100%; height: 100%"></div>
+          <button class="btn" id="toggle1">Pause</button>
+        </div>
+        <div class="viewer-box">
+          <h3>Factor VIII — Hemophilia Variant (PDB: 2R7E)</h3>
+          <div id="h2" style="width: 100%; height: 100%"></div>
+          <button class="btn" id="toggle2">Pause</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const v1 = new NGL.Stage("h1");
+      const v2 = new NGL.Stage("h2");
+      let spin1 = true;
+      let spin2 = true;
+
+      v1.loadFile("rcsb://6FV1").then(o => {
+        o.addRepresentation("cartoon", { color: "spectrum" });
+        v1.autoView();
+        animate(v1, () => spin1);
+      });
+
+      v2.loadFile("rcsb://2R7E").then(o => {
+        o.addRepresentation("cartoon", { color: "red" });
+        o.addRepresentation("ball+stick", { color: "yellow" });
+        v2.autoView();
+        animate(v2, () => spin2);
+      });
+
+      function animate(stage, flag) {
+        stage.animate({ spin: true, speed: 0.5 });
+        setInterval(() => stage.setSpin(flag()), 200);
+      }
+
+      toggle1.onclick = () => {
+        spin1 = !spin1;
+        toggle1.textContent = spin1 ? "Pause" : "Play";
+      };
+
+      toggle2.onclick = () => {
+        spin2 = !spin2;
+        toggle2.textContent = spin2 ? "Pause" : "Play";
+      };
+
+      window.addEventListener("resize", () => {
+        v1.handleResize();
+        v2.handleResize();
+      });
+    </script>
+  </body>
+</html>
+
+
